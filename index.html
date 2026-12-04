@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkSphere | Enterprise Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="overview">
+        <span class="brand-mark"><i data-lucide="layers-3"></i></span>
+        <span><strong>work<span>sphere</span></strong><small>PEOPLE & PROJECTS</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-menu" id="mainNav">
+        <button class="nav-link active" data-page="overview"><i data-lucide="layout-dashboard"></i><span>Overview</span></button>
+        <button class="nav-link" data-page="employees"><i data-lucide="users"></i><span>Employees</span><b class="nav-count" id="employeeNavCount">24</b></button>
+        <button class="nav-link" data-page="projects"><i data-lucide="briefcase-business"></i><span>Projects</span></button>
+        <button class="nav-link" data-page="tasks"><i data-lucide="check-square"></i><span>Task board</span><b class="nav-count">8</b></button>
+        <button class="nav-link" data-page="resources"><i data-lucide="git-branch"></i><span>Resources</span></button>
+      </nav>
+      <div class="workspace-label space-top">PEOPLE OPERATIONS</div>
+      <nav class="nav-menu">
+        <button class="nav-link" data-page="attendance"><i data-lucide="calendar-check"></i><span>Attendance</span></button>
+        <button class="nav-link" data-page="leave"><i data-lucide="calendar-days"></i><span>Leave requests</span><b class="nav-count alert-count" id="leaveNavCount">3</b></button>
+        <button class="nav-link" data-page="performance"><i data-lucide="trending-up"></i><span>Performance</span></button>
+        <button class="nav-link" data-page="recruitment"><i data-lucide="user-search"></i><span>Recruitment</span></button>
+      </nav>
+      <div class="workspace-label space-top">MANAGE</div>
+      <nav class="nav-menu">
+        <button class="nav-link" data-page="analytics"><i data-lucide="chart-no-axes-combined"></i><span>Analytics</span></button>
+        <button class="nav-link" data-page="documents"><i data-lucide="files"></i><span>Documents</span></button>
+        <button class="nav-link" data-page="notifications"><i data-lucide="bell"></i><span>Notifications</span><span class="unread-dot"></span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon"><i data-lucide="life-buoy"></i></span><strong>Need a hand?</strong><p>Visit the help center for tips and guides.</p><button id="helpBtn">Open help center <i data-lucide="arrow-up-right"></i></button></div>
+        <div class="user-mini"><div class="avatar avatar-purple">RB</div><div class="user-mini-info"><strong>Rushiraj Bhosale</strong><span>Administrator</span></div><button class="icon-btn" id="profileMenu" title="Profile menu"><i data-lucide="chevrons-up-down"></i></button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><button class="icon-btn" id="menuToggle"><i data-lucide="menu"></i></button><strong>worksphere</strong></div>
+        <div class="breadcrumbs"><span>Workspace</span><i data-lucide="chevron-right"></i><strong id="breadcrumbTitle">Overview</strong></div>
+        <div class="topbar-actions">
+          <label class="global-search"><i data-lucide="search"></i><input id="globalSearch" type="search" placeholder="Search anything..." /><kbd>⌘ K</kbd></label>
+          <button class="icon-btn theme-toggle" id="themeToggle" title="Toggle light/dark mode"><i data-lucide="moon"></i></button>
+          <button class="icon-btn notification-button" id="topNotifications" title="Notifications"><i data-lucide="bell"></i><span></span></button>
+          <div class="top-avatar avatar avatar-purple">RB</div>
+        </div>
+      </header>
+      <div class="page-content" id="pageContent"></div>
+      <footer class="footer"><span>© 2026 WorkSphere Inc.</span><span><i data-lucide="shield-check"></i> All systems operational <b></b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow" id="modalEyebrow">WORKSPACE</p><h2 id="modalTitle">Add new item</h2></div><button class="icon-btn" id="closeModal" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <form id="modalForm"><div id="modalFields" class="modal-fields"></div><div class="modal-actions"><button type="button" class="btn btn-quiet" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary" id="saveModal"><i data-lucide="plus"></i> Create item</button></div></form>
+    </section>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="max.js"></script>
+</body>
+</html>
